@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/
+runs/
+*.pt
+.DS_Store
+reference_from_assistant/
+result.txt
+.env
+.env.*
