@@ -1,24 +1,6 @@
 # Balloon detection and tracking
 
-A work-in-progress computer vision and robotics project. The goal is to detect a balloon in camera frames and eventually use its position to control a pan-tilt camera mount.
-
-## Current progress
-
-- Load images and inspect annotations with OpenCV.
-- Convert polygon outlines into bounding boxes.
-- Merge balloon color classes into one balloon class and remove `notballoon` annotations.
-- Batch-convert annotation files into a separate staging folder.
-- Reject unknown class IDs, unexpected row formats, and nonfinite coordinate values.
-
-The project is currently in dataset preparation. No model has been trained, and live camera tracking and motor control are future steps.
-
-## Next steps
-
-- Validate saved labels and visually inspect converted boxes.
-- Match images to labels and group duplicate or related images before splitting.
-- Create training, validation, and test splits and a dataset configuration.
-- Train and evaluate a detector, then test live video inference.
-- Connect image-center error to pan-tilt motor control.
+Balloon tracking with a custom-trained CV model and servo motors
 
 ## Setup
 
