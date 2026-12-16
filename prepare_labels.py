@@ -3,24 +3,6 @@ import numpy as np
 import sys
 from pathlib import Path
 
-# #show
-# cv.imshow('sample image', img)
-
-# #wait (parameter milliseconds) for a ANY key to remove displayed image
-# cv.waitKey(0)
-
-#cv.rectangle(img, (top left), (bottom right), (BGR), line width)
-# image annotation
-# ID: 0 Box CenterX: 0.6533502847661801 Box CenterY: 0.5570604618525431 Box Width: 0.39630356990722254 Box Height: 0.5147362283335859
-
-#read
-img = cv.imread("data/balloons/train/images/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.jpg")
-
-if img is None:
-    sys.exit("Could not read the image")
-
-image_height, image_width = img.shape[:2]
-
 def convert_annotation(line):
     numbers = line.split()
 
@@ -71,44 +53,11 @@ def convert_label_file(source, destination):
                 if(annotation == None):
                     continue
                 
+                if annotation[0] != 0:
+                    raise ValueError("Convereted annotation must have ID = 0")
+   
                 row = " ".join(map(str, annotation))
                 destination.write(row + "\n")
-
-
-convert_label_file("data/balloons/train/labels/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.txt", "result.txt")
-
-
-# with open("result.txt", "r") as file:
-#     for line in file:
-#         numbers = line.split()
-
-#         if not numbers:
-#             continue
-
-#         if len(numbers) != 5:
-#             raise ValueError("Unexpected annotation format")
-
-#         boxX = float(numbers[1]) * image_width
-#         boxY = float(numbers[2]) * image_height
-#         box_width = float(numbers[3]) * image_width
-#         box_height = float(numbers[4]) * image_height
-
-#         left = round(boxX - box_width / 2)
-#         top = round(boxY - box_height / 2)
-#         right = round(boxX + box_width / 2)
-#         bottom = round(boxY + box_height / 2)
-
-#         cv.rectangle(img, (left, top), (right, bottom),
-#                      (255, 0, 0), 5)
-
-#         cv.putText(img, "Balloon",
-#                    (left, max(20, top - 10)),
-#                    cv.FONT_HERSHEY_SIMPLEX,
-#                    0.5, (0, 0, 0), 1, cv.LINE_AA)
-
-# cv.imshow("Rectangle Image", img)
-# cv.waitKey(0)
-# cv.destroyAllWindows()
 
 def convert_dataset(input_dir, output_dir):
     source = Path(input_dir)
@@ -125,16 +74,65 @@ def convert_dataset(input_dir, output_dir):
     for file in source.glob("*.txt"):
         new_path = destination / file.name
         convert_label_file(file, new_path)
+    
+    input_files = list(source.glob("*.txt"))
+    output_files = list(destination.glob("*.txt"))
 
-convert_dataset(
-    "data/balloons/train/labels",
-    "data/staging/labels"
-)
+    print("Input files:", len(input_files))
+    print("Output files:", len(output_files))
+
+### ### ### test examples w/ this code ### ### ###
+
+convert_label_file("data/balloons/train/labels/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.txt", "result.txt")
+
+for split in ("train", "valid", "test"):
+    convert_dataset(
+        f"data/balloons/{split}/labels",
+        f"data/staging/{split}/labels"
+    )
+
+img = cv.imread("data/balloons/train/images/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.jpg")
+
+if img is None:
+    sys.exit("Could not read the image")
+
+image_height, image_width = img.shape[:2]
+
+with open("result.txt", "r") as file:
+    for line in file:
+        numbers = line.split()
+
+        if not numbers:
+            continue
+
+        if len(numbers) != 5:
+            raise ValueError("Unexpected annotation format")
+
+        boxX = float(numbers[1]) * image_width
+        boxY = float(numbers[2]) * image_height
+        box_width = float(numbers[3]) * image_width
+        box_height = float(numbers[4]) * image_height
+
+        left = round(boxX - box_width / 2)
+        top = round(boxY - box_height / 2)
+        right = round(boxX + box_width / 2)
+        bottom = round(boxY + box_height / 2)
+
+        cv.rectangle(img, (left, top), (right, bottom),
+                     (255, 0, 0), 5)
+
+        cv.putText(img, "Balloon",
+                   (left, max(20, top - 10)),
+                   cv.FONT_HERSHEY_SIMPLEX,
+                   0.5, (0, 0, 0), 1, cv.LINE_AA)
+
+cv.imshow("Rectangle Image", img)
+cv.waitKey(0)
+cv.destroyAllWindows()
 
 ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### 
 
-
-# #Capture frame video
+#Capture frame video
 
 # cap = cv.VideoCapture(0) #0 is the # of camera ig
 # if not cap.isOpened():
