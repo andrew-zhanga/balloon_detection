@@ -83,65 +83,70 @@ def convert_dataset(input_dir, output_dir):
 
 ### ### ### test examples w/ this code ### ### ###
 
-convert_label_file("data/balloons/train/labels/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.txt", "result.txt")
+def main():
+    convert_label_file("data/balloons/train/labels/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.txt", "result.txt")
 
-for split in ("train", "valid", "test"):
-    convert_dataset(
-        f"data/balloons/{split}/labels",
-        f"data/staging/{split}/labels"
-    )
+    for split in ("train", "valid", "test"):
+        convert_dataset(
+            f"data/balloons/{split}/labels",
+            f"data/staging/{split}/labels"
+        )
 
-img = cv.imread("data/balloons/train/images/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.jpg")
+    img = cv.imread("data/balloons/train/images/_Inflated-Balloon-With-A-Pin-Inside-It_-by-Stocksy-Contributor-_Laura-Stolfi__jpeg.rf.0bc41380a9a050fd7a86aec8ec19b466.jpg")
 
-if img is None:
-    sys.exit("Could not read the image")
+    if img is None:
+        sys.exit("Could not read the image")
 
-image_height, image_width = img.shape[:2]
+    image_height, image_width = img.shape[:2]
 
-with open("result.txt", "r") as file:
-    for line in file:
-        numbers = line.split()
+    with open("result.txt", "r") as file:
+        for line in file:
+            numbers = line.split()
 
-        if not numbers:
-            continue
+            if not numbers:
+                continue
 
-        if len(numbers) != 5:
-            raise ValueError("Unexpected annotation format")
+            if len(numbers) != 5:
+                raise ValueError("Unexpected annotation format")
 
-        boxX = float(numbers[1]) * image_width
-        boxY = float(numbers[2]) * image_height
-        box_width = float(numbers[3]) * image_width
-        box_height = float(numbers[4]) * image_height
+            boxX = float(numbers[1]) * image_width
+            boxY = float(numbers[2]) * image_height
+            box_width = float(numbers[3]) * image_width
+            box_height = float(numbers[4]) * image_height
 
-        left = round(boxX - box_width / 2)
-        top = round(boxY - box_height / 2)
-        right = round(boxX + box_width / 2)
-        bottom = round(boxY + box_height / 2)
+            left = round(boxX - box_width / 2)
+            top = round(boxY - box_height / 2)
+            right = round(boxX + box_width / 2)
+            bottom = round(boxY + box_height / 2)
 
-        cv.rectangle(img, (left, top), (right, bottom),
-                     (255, 0, 0), 5)
+            cv.rectangle(img, (left, top), (right, bottom),
+                         (255, 0, 0), 5)
 
-        cv.putText(img, "Balloon",
-                   (left, max(20, top - 10)),
-                   cv.FONT_HERSHEY_SIMPLEX,
-                   0.5, (0, 0, 0), 1, cv.LINE_AA)
+            cv.putText(img, "Balloon",
+                       (left, max(20, top - 10)),
+                       cv.FONT_HERSHEY_SIMPLEX,
+                       0.5, (0, 0, 0), 1, cv.LINE_AA)
 
-cv.imshow("Rectangle Image", img)
-cv.waitKey(0)
-cv.destroyAllWindows()
+    cv.imshow("Rectangle Image", img)
+    cv.waitKey(0)
+    cv.destroyAllWindows()
 
-### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### 
+    ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ###
 
-#Capture frame video
+    #Capture frame video
 
-# cap = cv.VideoCapture(0) #0 is the # of camera ig
-# if not cap.isOpened():
-#     print("cannot open cam")
-#     exit()
-# while True:
-#     ret, frame = cap.read()
-#     if not ret:
-#         print("Can't recieve frame")
-#         break
-#     #operations on the frame
-#         #probably like send to model and like draw a rectangle around detected balloons
+    # cap = cv.VideoCapture(0) #0 is the # of camera ig
+    # if not cap.isOpened():
+    #     print("cannot open cam")
+    #     exit()
+    # while True:
+    #     ret, frame = cap.read()
+    #     if not ret:
+    #         print("Can't recieve frame")
+    #         break
+    #     #operations on the frame
+    #         #probably like send to model and like draw a rectangle around detected balloons
+
+
+if __name__ == "__main__":
+    main()
