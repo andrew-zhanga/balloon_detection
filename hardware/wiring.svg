@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
-<title id="title">Pan-only balloon tracker circuit schematic</title>
-<desc id="desc">J1, a center-positive DC barrel jack, supplies the breadboard's external 5V servo rail. U1 is a USB-powered Arduino UNO R4 Minima. D9 connects to M1 servo signal. The external servo supply, Arduino, and servo share GND. The Mac receives USB webcam video and sends USB serial commands to U1. J1's switch contact is unconnected.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Electrical schematic</title>
+<desc id="desc">A center-positive DC barrel jack supplies the breadboard’s external 5V servo rail. A USB-powered Arduino UNO R4 Minima drives the servo signal from D9. The external supply, Arduino, and servo share ground. The Mac receives USB webcam video and sends serial commands to the Arduino. The jack switch contact is unconnected.</desc>
 <defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#17212b}.h{font-size:24px;font-weight:700}.t{font-size:18px}.s{font-size:15px}.ref{font-size:20px;font-weight:700}.wire{stroke:#17212b;stroke-width:2.5;fill:none;stroke-linecap:square;stroke-linejoin:miter}.symbol{stroke:#17212b;stroke-width:2.5;fill:#fff}.bus{stroke:#52616f;stroke-width:2;stroke-dasharray:8 5;fill:none}.net{font-size:16px;font-weight:700}.muted{fill:#52616f}</style>
 <g id="ground"><path d="M0 0 V12 M-14 12 H14 M-9 18 H9 M-4 24 H4" class="wire"/></g>
 <g id="power"><path d="M0 0 V-20 M-7 -12 L0 -20 L7 -12" class="wire"/></g>
 </defs>
-<rect width="1200" height="850" fill="white"/>
-<rect x="30" y="30" width="1140" height="790" fill="none" stroke="#a1aab3"/>
-<text x="60" y="78" class="h">BALLOON TRACKER</text><text x="60" y="108" class="t muted">Pan-axis electrical schematic</text>
+<rect width="1200" height="750" fill="white"/>
+<rect x="30" y="30" width="1140" height="690" fill="none" stroke="#a1aab3"/>
+<text x="60" y="78" class="h">Electrical schematic</text>
 <!-- External supply connector: functional contacts, not physical footprint numbering. -->
-<text x="200" y="171" class="ref">J1</text><text x="200" y="196" class="t">2.1 mm DC barrel jack</text>
+<text x="200" y="196" class="t">2.1 mm DC barrel jack</text>
 <rect x="200" y="212" width="190" height="116" class="symbol"/>
 <text x="213" y="242" class="s">CENTER (+)</text><text x="213" y="282" class="s">SLEEVE (−)</text><text x="213" y="322" class="s">SWITCH</text>
 <circle cx="374" cy="234" r="4" fill="none" stroke="#17212b" stroke-width="2"/><circle cx="374" cy="274" r="4" fill="none" stroke="#17212b" stroke-width="2"/><circle cx="374" cy="314" r="4" fill="none" stroke="#17212b" stroke-width="2"/>
@@ -18,18 +18,18 @@
 <path d="M378 314 H410 M404 308 L416 320 M404 320 L416 308" class="wire"/><text x="450" y="337" class="s">NC</text>
 <text x="70" y="241" class="s">External</text><text x="70" y="266" class="t">5V DC / 2A</text><text x="70" y="291" class="s">Center-positive</text><path d="M170 265 H195 M188 259 L195 265 L188 271" class="wire"/>
 <!-- USB connections are buses; dashed lines distinguish them from individual wires. -->
-<rect x="650" y="160" width="210" height="90" class="symbol"/><text x="678" y="193" class="ref">HOST</text><text x="678" y="224" class="t">Mac / YOLO</text>
-<rect x="960" y="160" width="180" height="90" class="symbol"/><text x="982" y="193" class="ref">CAM1</text><text x="982" y="224" class="t">USB webcam</text>
+<rect x="650" y="160" width="210" height="90" class="symbol"/><text x="678" y="211" class="t">Mac / YOLO</text>
+<rect x="960" y="160" width="180" height="90" class="symbol"/><text x="982" y="211" class="t">USB webcam</text>
 <path d="M860 205 H960" class="bus"/><text x="883" y="188" class="s">USB</text>
 <path d="M755 250 V365 H80 V460 H120" class="bus"/><text x="775" y="302" class="s">USB power + serial</text>
 <!-- Controller module and functional pin labels. -->
-<text x="120" y="414" class="ref">U1</text>
+
 <rect x="120" y="430" width="270" height="220" class="symbol"/>
 <text x="145" y="466" class="s">USB-C</text><text x="145" y="550" class="t">Arduino</text><text x="145" y="580" class="t">UNO R4 Minima</text>
 <text x="351" y="524" class="t">D9</text><text x="233" y="634" class="t">GND</text>
 <path d="M255 650 V682" class="wire"/><use href="#ground" x="255" y="682"/>
 <!-- Three-wire servo, with signal and power kept separate. -->
-<text x="850" y="414" class="ref">M1</text>
+
 <rect x="850" y="430" width="250" height="220" class="symbol"/>
 <text x="870" y="466" class="s">V+ (red)</text><text x="870" y="526" class="s">SIG (orange)</text><text x="870" y="606" class="s">GND (brown)</text>
 <text x="959" y="561" class="t">SG92R</text><text x="959" y="585" class="s">Pan servo</text>
@@ -37,9 +37,5 @@
 <path d="M850 460 H785 V430" class="wire"/><use href="#power" x="785" y="430"/><text x="733" y="396" class="net">+5V_SERVO</text>
 <path d="M850 600 H785 V682" class="wire"/><use href="#ground" x="785" y="682"/>
 <circle cx="390" cy="520" r="3.5" fill="#17212b"/><circle cx="850" cy="520" r="3.5" fill="#17212b"/>
-<text x="410" y="621" class="s">+5V_SERVO = breadboard positive rail</text><text x="410" y="649" class="s">GND = common breadboard ground rail</text><text x="410" y="677" class="s">Matching power symbols denote connected nets.</text>
-<!-- Drawing title block. -->
-<path d="M30 731 H1170 M890 731 V820 M1030 731 V820" fill="none" stroke="#a1aab3"/>
-<text x="52" y="762" class="ref">Pan-only balloon tracker</text><text x="52" y="789" class="s">Module-level schematic · jack contacts labeled by function</text>
-<text x="910" y="759" class="s">REVISION</text><text x="910" y="790" class="t">B</text><text x="1047" y="759" class="s">DATE</text><text x="1047" y="790" class="s">2026-12-20</text>
+
 </svg>
