@@ -8,4 +8,4 @@ This project uses one pan servo, an Arduino UNO R4 Minima, a USB webcam, and an 
 
 ![Pan-only circuit schematic](hardware/wiring.svg)
 
-See the [hardware guide](hardware/README.md) for the circuit schematic and materials with purchase links. Hardware documentation revision: **2026-12-20**.
+See the [hardware guide](hardware/README.md) for the circuit schematic and more. Hardware documentation revision: **2026-12-20**.
