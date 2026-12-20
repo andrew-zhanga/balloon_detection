@@ -1,6 +1,6 @@
 # Pan-only balloon tracker hardware
 
-Revision: **2026-12-20**. This documents the prototype's wiring and materials.
+Revision: **2026-12-20**. This documents the wiring and materials.
 
 ![Pan-only balloon tracker wiring](wiring.svg)
 
