@@ -1,6 +1,6 @@
 # Pan-only balloon tracker hardware
 
-Revision: **2026-12-20**. This documents the prototype's wiring and materials. The webcam supplies images to a Mac running a fine-tuned YOLO11n balloon detector; Python sends pan-angle commands over USB to an Arduino UNO R4 Minima. One servo rotates the camera horizontally. Tilt is not connected.
+Revision: **2026-12-20**. This documents the prototype's wiring and materials.
 
 ![Pan-only balloon tracker wiring](wiring.svg)
 
