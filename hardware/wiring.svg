@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+<title id="title">Balloon tracker: pan-only hardware wiring</title>
+<desc id="desc">USB webcam connects to a Mac running YOLO. The Mac connects by USB to an Arduino UNO R4 Minima. Arduino D9 drives the servo signal. A separate regulated 5 volt supply and 2.1 millimeter barrel jack power the servo through breadboard rails. Servo ground, supply negative, and Arduino ground are connected together. External positive is not connected to the Arduino.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d}.title{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#52647a}.heading{font-size:21px;font-weight:700}.body{font-size:17px}.small{font-size:15px}.box{fill:#fff;stroke:#c8d4e3;stroke-width:2}.usb{stroke:#2563eb;stroke-width:4;fill:none}.positive{stroke:#dc3545;stroke-width:4;fill:none}.ground{stroke:#344256;stroke-width:4;fill:none}.signal{stroke:#c77500;stroke-width:4;fill:none}</style><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#2563eb" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="820" fill="#f5f8fc"/>
+<text x="50" y="58" class="title">Balloon tracker / hardware wiring</text>
+<text x="50" y="89" class="sub">Pan only · UNO R4 Minima · external servo power · revision 2026-12-20</text>
+<rect x="50" y="150" width="240" height="130" rx="14" class="box"/>
+<text x="75" y="190" class="heading">USB webcam</text><text x="75" y="220" class="body">Video + USB power</text><text x="75" y="248" class="small">Mounted on the pan assembly</text>
+<rect x="440" y="150" width="310" height="130" rx="14" class="box"/>
+<text x="465" y="190" class="heading">Mac / Python</text><text x="465" y="220" class="body">YOLO → horizontal error</text><text x="465" y="248" class="small">USB serial → target pan angle</text>
+<path d="M290 210 H430" class="usb" marker-end="url(#arrow)"/><text x="327" y="193" class="small">USB video</text>
+<path d="M750 210 H910" class="usb" marker-end="url(#arrow)"/><text x="775" y="179" class="small">USB data + power</text><text x="797" y="242" class="small">115200 baud</text>
+<rect x="920" y="150" width="240" height="190" rx="14" class="box"/>
+<text x="945" y="188" class="heading">Arduino</text><text x="945" y="216" class="body">UNO R4 Minima</text>
+<text x="946" y="260" class="small">5V / VIN: no external +5V</text><text x="1108" y="299" class="body">GND</text><text x="1025" y="326" class="body">D9</text>
+<circle cx="1160" cy="295" r="5" fill="#344256"/><circle cx="1040" cy="340" r="5" fill="#c77500"/>
+<path d="M1040 340 V475" class="signal"/><text x="1055" y="395" class="small">Servo signal</text><text x="1055" y="419" class="small">Orange lead</text>
+<rect x="50" y="450" width="240" height="190" rx="14" class="box"/>
+<text x="73" y="487" class="heading">5V DC / 2A</text><text x="73" y="515" class="body">Regulated supply</text><text x="73" y="550" class="body">2.1 mm barrel jack</text><text x="73" y="579" class="small">Center positive (+5V)</text><text x="73" y="607" class="small">Sleeve negative (GND)</text><text x="73" y="628" class="small">Switch contact: unused</text>
+<rect x="440" y="450" width="380" height="190" rx="14" fill="#fff" stroke="#c8d4e3" stroke-width="2"/>
+<text x="465" y="482" class="heading">Breadboard power rails</text>
+<path d="M290 495 H418 V520 H850 V545 H920" class="positive"/>
+<text x="465" y="510" class="small">+5V rail → servo red lead</text>
+<path d="M290 600 H920" class="ground"/>
+<text x="465" y="584" class="small">GND rail → servo brown lead</text><text x="465" y="552" class="small">Use continuous rails / bridge any rail breaks</text>
+<rect x="920" y="475" width="240" height="165" rx="14" class="box"/>
+<text x="942" y="513" class="heading">Pan servo</text><text x="942" y="550" class="body">Red: +5V</text><text x="942" y="580" class="body">Signal: D9</text><text x="942" y="610" class="body">Brown: GND</text>
+<circle cx="920" cy="545" r="5" fill="#dc3545"/><circle cx="920" cy="600" r="5" fill="#344256"/>
+<path d="M1160 295 H1180 V690 H630 V600" class="ground"/>
+<circle cx="630" cy="600" r="6" fill="#344256"/><text x="664" y="680" class="body">Shared ground: Arduino + servo + supply negative</text>
+<path d="M76 723 H111" class="usb"/><text x="122" y="729" class="small">USB</text><path d="M224 723 H259" class="signal"/><text x="270" y="729" class="small">Servo signal</text><path d="M440 723 H475" class="positive"/><text x="486" y="729" class="small">External +5V</text><path d="M681 723 H716" class="ground"/><text x="727" y="729" class="small">Ground</text>
+<text x="50" y="771" class="small">The servo mechanically pans the webcam. No tilt servo is connected in this revision.</text>
+<text x="50" y="796" class="small">Functional wiring schematic; jack terminals are named by electrical function, not physical pin position.</text>
+</svg>
