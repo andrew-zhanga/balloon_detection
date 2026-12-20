@@ -6,6 +6,6 @@ Balloon tracking with a fine-tuned YOLO11n CV model and servo motors
 
 This project uses one pan servo, an Arduino UNO R4 Minima, a USB webcam, and an external 5V servo supply. A Mac runs vision processing and sends angle commands over USB. 
 
-![Pan-only hardware wiring](hardware/wiring.svg)
+![Pan-only circuit schematic](hardware/wiring.svg)
 
-See the [hardware guide](hardware/README.md) for the connection table, parts list, mounting notes, and build status. The [bill of materials](hardware/bom.csv) is also available as CSV. Hardware documentation revision: **2026-12-20**.
+See the [hardware guide](hardware/README.md) for the circuit schematic and materials with purchase links. Hardware documentation revision: **2026-12-20**.
