@@ -4,7 +4,7 @@ Balloon tracking with a fine-tuned YOLO11n CV model and servo motors
 
 ## Hardware prototype
 
-The current prototype uses one pan servo, an Arduino UNO R4 Minima, a USB webcam, and an external 5V servo supply. A Mac runs vision processing and sends angle commands over USB. Tilt is not connected.
+This project uses one pan servo, an Arduino UNO R4 Minima, a USB webcam, and an external 5V servo supply. A Mac runs vision processing and sends angle commands over USB. 
 
 ![Pan-only hardware wiring](hardware/wiring.svg)
 
