@@ -5,9 +5,9 @@ Balloon tracking with a fine-tuned computer vision model and servo motors
 ## Software
 
 - **Model:** Fine-tuned YOLO11n, trained on [balloon_detection v4 dataset](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a/dataset/4) by hss on Roboflow (CC BY 4.0).
-- **Vision:** OpenCV captures webcam frames; each frame selects the highest-confidence balloon detection.
+- **Vision:** OpenCV captures webcam frames; each frame displays the balloon with the highest-confidence score.
 - **Control:** Horizontal error drives proportional pan control, with smoothing, a center dead zone, and angle/speed limits.
-- **Communication:** Python sends angles over USB serial to the Arduino. When no balloon is detected, the servo holds its position.
+- **Communication:** Python sends angles over USB serial to the Arduino. Servo holds still absent balloon detection.
 
 ## Hardware
 
