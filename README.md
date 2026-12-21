@@ -2,6 +2,14 @@
 
 This project uses a fine-tuned computer vision model to track a balloon by panning a servo-mounted camera.
 
+```mermaid
+flowchart LR
+    A["USB camera<br/>OpenCV"] --> B["YOLO11n<br/>Balloon detection"]
+    B --> C["Python controller<br/>Target angle"]
+    C -->|USB serial| D["Arduino"]
+    D --> E["Servo pans camera"]
+```
+
 ## Software
 
 - **Model:** Fine-tuned YOLO11n, trained on [balloon_detection v4 dataset](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a/dataset/4) by hss on Roboflow (CC BY 4.0).
