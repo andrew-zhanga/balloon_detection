@@ -4,6 +4,7 @@ This project uses a fine-tuned computer vision model to track a balloon by panni
 
 ![Camera-to-servo information flow](docs/flow.svg)
 
+![Hardware assembly](docs/hardware-assembly.jpg)
 
 ## Project structure
 
@@ -37,8 +38,6 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 - **Functionality:** (space) to start detection, (q) to quit, (r) to reverse tracking direction
 
 ## Hardware
-
-![Hardware assembly](docs/hardware-assembly.jpg)
 
 ![Circuit Schematic](docs/wiring.svg)
 
