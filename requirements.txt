@@ -1,2 +1,4 @@
-numpy==1.26.4
-opencv-python==4.11.0.86
+numpy == 1.26.4
+opencv-python == 4.11.0.86
+ultralytics == 8.4.239
+pyserial == 3.5

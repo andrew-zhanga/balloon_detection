@@ -9,10 +9,10 @@ def main():
     model = YOLO(latest_model_path())
 
     results = model.train(
-        data=DATA_CONFIG,
-        epochs=1,
-        imgsz=640,
-        device="mps"
+        data = DATA_CONFIG,
+        epochs = 5,
+        imgsz = 640,
+        device = "mps"
     )
 
 if __name__ == "__main__":
