@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-labelledby="title desc">
+<title id="title">Camera to servo information flow</title>
+<desc id="desc">OpenCV captures USB camera frames. YOLO11n detects the balloon. The Python controller calculates a target angle and sends it over USB serial to the Arduino, which pans the camera using the servo.</desc>
+<defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17212b;font-size:18px}.box{fill:#fff;stroke:#52616f;stroke-width:2}.arrow{fill:none;stroke:#52616f;stroke-width:2}</style>
+<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52616f"/></marker>
+</defs>
+<rect width="1200" height="170" fill="#fff"/>
+<rect x="20" y="45" width="200" height="90" rx="8" class="box"/>
+<text x="120" y="83" text-anchor="middle">USB camera</text><text x="120" y="109" text-anchor="middle">OpenCV</text>
+<path d="M220 90 H252" class="arrow" marker-end="url(#arrowhead)"/>
+<rect x="260" y="45" width="200" height="90" rx="8" class="box"/>
+<text x="360" y="83" text-anchor="middle">YOLO11n</text><text x="360" y="109" text-anchor="middle">Balloon detection</text>
+<path d="M460 90 H492" class="arrow" marker-end="url(#arrowhead)"/>
+<rect x="500" y="45" width="200" height="90" rx="8" class="box"/>
+<text x="600" y="83" text-anchor="middle">Python controller</text><text x="600" y="109" text-anchor="middle">Target angle</text>
+<path d="M700 90 H732" class="arrow" marker-end="url(#arrowhead)"/><text x="720" y="30" text-anchor="middle" style="font-size:15px">USB serial</text>
+<rect x="740" y="45" width="200" height="90" rx="8" class="box"/>
+<text x="840" y="97" text-anchor="middle">Arduino</text>
+<path d="M940 90 H972" class="arrow" marker-end="url(#arrowhead)"/>
+<rect x="980" y="45" width="200" height="90" rx="8" class="box"/>
+<text x="1080" y="97" text-anchor="middle">Servo pans camera</text>
+</svg>
