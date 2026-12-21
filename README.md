@@ -4,8 +4,6 @@ This project uses a fine-tuned computer vision model to track a balloon by panni
 
 ![Camera-to-servo information flow](docs/flow.svg)
 
-![Hardware assembly](docs/hardware-assembly.jpg)
-
 ## Project structure
 
 | Path | Contents |
@@ -54,6 +52,8 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 | 1 | Solderless breadboard | [Adafruit](https://www.adafruit.com/product/239?gad_source=1&gad_campaignid=23986111167&gbraid=0AAAAADx9JvTwhX4pexYJu_k1ZvtpCAZWv&gclid=Cj0KCQiAlp7ZBhCRARIsANkTOwLpzA3JI7NMfbA4w2nME1eriGLQYnsA-HRNhVXZo65zqC6WnU6TGvAaAvGKEALw_wcB) |
 | 1 | Mac laptop | — |
 | 1 | Balloon | — |
+
+![Hardware assembly](docs/hardware-assembly.jpg)
 
 **Documentation revision:** 12/20/2026
 
