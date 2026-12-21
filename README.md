@@ -12,7 +12,7 @@ This project uses a fine-tuned computer vision model to track a balloon by panni
 
 ## Hardware
 
-![Circuit Schematic](hardware/wiring.svg)
+![Circuit Schematic](wiring.svg)
 
 ## Materials
 
