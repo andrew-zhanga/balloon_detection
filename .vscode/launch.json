@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Track balloon (paused)",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/webcam.py",
+      "args": [
+        "--port",
+        "auto",
+        "--paused"
+      ]
+    },
+    {
+      "name": "Train model",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "module": "vision.train"
+    },
+    {
+      "name": "Prepare dataset",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "module": "vision.split_dataset"
+    }
+  ]
+}

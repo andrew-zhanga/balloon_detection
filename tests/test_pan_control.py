@@ -1,5 +1,5 @@
 import unittest
-from pan_control import PanController
+from control.pan_control import PanController
 
 
 class PanControllerTests(unittest.TestCase):

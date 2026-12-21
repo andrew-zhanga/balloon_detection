@@ -2,7 +2,7 @@
 
 This project uses a fine-tuned computer vision model to track a balloon by panning a servo-mounted camera.
 
-![Camera-to-servo information flow](flow.svg)
+![Camera-to-servo information flow](docs/flow.svg)
 
 ## Software
 
@@ -14,7 +14,30 @@ This project uses a fine-tuned computer vision model to track a balloon by panni
 
 ## Hardware
 
-![Circuit Schematic](wiring.svg)
+![Circuit Schematic](docs/wiring.svg)
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `vision/` | Model training, dataset preparation, and model loading |
+| `control/` | Pan controller and Arduino USB communication |
+| `arduino/` | Servo firmware |
+| `docs/` | Flowchart and circuit schematic |
+| `tests/` | Controller tests |
+| `webcam.py` | Starts the webcam tracker and connects the components |
+
+## Running
+
+From the project folder, run:
+
+```bash
+.venv/bin/python webcam.py --port auto --paused
+```
+
+The `Track Balloon.command` launcher also works. For training, use `.venv/bin/python -m vision.train`; to prepare a new dataset, use `.venv/bin/python -m vision.split_dataset`. In VS Code, the **Run and Debug** menu has configurations for tracking, training, and dataset preparation.
+
+Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded from Git.
 
 ## Materials
 

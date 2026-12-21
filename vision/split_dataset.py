@@ -7,9 +7,9 @@ import shutil
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
-from prepare_labels import convert_dataset
+from .prepare_labels import convert_dataset
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data' / 'balloons'
 STAGING = ROOT / 'data' / 'staging'
 OUTPUT = ROOT / 'data' / 'prepared'

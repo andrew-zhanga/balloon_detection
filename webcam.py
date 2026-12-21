@@ -5,8 +5,8 @@ import time
 from pathlib import Path
 import cv2 as cv
 from ultralytics import YOLO
-from model_path import latest_model_path
-from pan_control import PanController, PanLink
+from vision.model_path import latest_model_path
+from control.pan_control import PanController, PanLink
 
 ROOT = Path(__file__).resolve().parent
 
