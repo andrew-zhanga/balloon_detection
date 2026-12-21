@@ -38,6 +38,8 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 
 ## Hardware
 
+![Hardware assembly](docs/hardware-assembly.jpg)
+
 ![Circuit Schematic](docs/wiring.svg)
 
 | Qty | Item | Purchase link |
