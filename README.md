@@ -4,17 +4,6 @@ This project uses a fine-tuned computer vision model to track a balloon by panni
 
 ![Camera-to-servo information flow](docs/flow.svg)
 
-## Software
-
-- **Model:** Fine-tuned YOLO11n, trained on [balloon_detection v4 dataset](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a/dataset/4) by hss on Roboflow (CC BY 4.0).
-- **Vision:** OpenCV captures webcam frames; each frame displays the balloon with the highest-confidence score.
-- **Control:** Horizontal error drives proportional pan control, with smoothing, a center dead zone, and angle/speed limits.
-- **Communication:** Python sends angles over USB serial to the Arduino. Servo holds still absent balloon detection.
-- **Functionality:** (space) to start detection, (q) to quit, (r) to reverse tracking direction
-
-## Hardware
-
-![Circuit Schematic](docs/wiring.svg)
 
 ## Project structure
 
@@ -39,7 +28,17 @@ The `Track Balloon.command` launcher also works. For training, use `.venv/bin/py
 
 Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded from Git.
 
-## Materials
+## Software
+
+- **Model:** Fine-tuned YOLO11n, trained on [balloon_detection v4 dataset](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a/dataset/4) by hss on Roboflow (CC BY 4.0).
+- **Vision:** OpenCV captures webcam frames; each frame displays the balloon with the highest-confidence score.
+- **Control:** Horizontal error drives proportional pan control, with smoothing, a center dead zone, and angle/speed limits.
+- **Communication:** Python sends angles over USB serial to the Arduino. Servo holds still absent balloon detection.
+- **Functionality:** (space) to start detection, (q) to quit, (r) to reverse tracking direction
+
+## Hardware
+
+![Circuit Schematic](docs/wiring.svg)
 
 | Qty | Item | Purchase link |
 | --- | --- | --- |
@@ -55,5 +54,5 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 | 1 | Mac laptop | — |
 | 1 | Balloon | — |
 
-
 **Documentation revision:** 12/20/2026
+
