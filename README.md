@@ -27,22 +27,6 @@ The `Track Balloon.command` launcher also works. For training, use `.venv/bin/py
 
 Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded from Git.
 
-## Evaluation
-
-![Precision, recall and mAP@50 for our detector alongside published Roboflow context](docs/evaluation-comparison.svg)
-
-**Note:** These results use different datasets and evaluation setups and are not directly comparable. Our YOLO11n was evaluated on the local single-class validation split prepared from dataset v4; the [published Roboflow YOLOv8s model](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a) is associated with dataset v1 and a different class setup. Its numbers are included for context, not as a controlled benchmark.
-
-Our validation results: **81.9% precision, 81.9% recall, and 86.3% mAP@50**, evaluated on **859 images at image size 640**, using `runs/detect/train-3/weights/best.pt` and Ultralytics **8.4.239**. Overlapping balloon clusters remain a challenging case. [Saved results and run settings](docs/evaluation-results.json).
-
-Run a documented evaluation with an explicit checkpoint:
-
-```bash
-.venv/bin/python -m vision.evaluate --checkpoint runs/detect/train-3/weights/best.pt --split val --imgsz 640
-```
-
-Replace the checkpoint path as needed. Results, plots, dataset manifest and run settings are saved under `runs/evaluate/`. See [evaluation documentation](docs/evaluation.md) for outputs and metric interpretation.
-
 ## Software
 
 - **Model:** Fine-tuned YOLO11n, trained on [balloon_detection v4 dataset](https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a/dataset/4) by hss on Roboflow (CC BY 4.0).
@@ -71,5 +55,20 @@ Replace the checkpoint path as needed. Results, plots, dataset manifest and run 
 
 ![Hardware assembly](docs/hardware-assembly.jpg)
 
-**Documentation revision:** 12/20/2026
+
+## Evaluation
+
+![Precision, recall and mAP@50 for our detector alongside published Roboflow context](docs/evaluation-comparison.svg)
+
+These results were evaluated on 859 images at image size 640, using `runs/detect/train-3/weights/best.pt` and Ultralytics **8.4.239**. Overlapping balloon clusters remain a challenging case.
+
+Run a documented evaluation with an explicit checkpoint:
+
+```bash
+.venv/bin/python -m vision.evaluate --checkpoint runs/detect/train-3/weights/best.pt --split val --imgsz 640
+```
+
+Replace the checkpoint path as needed. Results, plots, dataset manifest and run settings are saved under `runs/evaluate/`. See [evaluation documentation](docs/evaluation.md) for outputs and metric interpretation.
+
+**Documentation revision:** 12/28/2026
 
