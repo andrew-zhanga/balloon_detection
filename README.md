@@ -58,7 +58,9 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 
 ## Evaluation
 
-![Precision, recall and mAP@50 for our detector alongside published Roboflow context](docs/evaluation-comparison.svg)
+| Precision | Recall | mAP@50 |
+| ---: | ---: | ---: |
+| 81.9% | 81.9% | 86.3% |
 
 These results were evaluated on 859 images at image size 640, using `runs/detect/train-3/weights/best.pt` and Ultralytics **8.4.239**. Overlapping balloon clusters remain a challenging case.
 
@@ -68,7 +70,7 @@ Run a documented evaluation with an explicit checkpoint:
 .venv/bin/python -m vision.evaluate --checkpoint runs/detect/train-3/weights/best.pt --split val --imgsz 640
 ```
 
-Replace the checkpoint path as needed. Results, plots, dataset manifest and run settings are saved under `runs/evaluate/`. See [evaluation documentation](docs/evaluation.md) for outputs and metric interpretation.
+Replace the checkpoint path as needed. Results, plots, dataset manifest and run settings are saved under `runs/evaluate/`.
 
 **Documentation revision:** 12/28/2026
 

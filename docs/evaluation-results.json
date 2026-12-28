@@ -28,14 +28,5 @@
     "torch": "2.8.0",
     "torchvision": "0.23.0",
     "ultralytics": "8.4.239"
-  },
-  "reference": {
-    "model": "YOLOv8s",
-    "dataset_version": 1,
-    "source": "https://universe.roboflow.com/hss-1e8zb/balloon_detection-rmj6a",
-    "precision": 0.795,
-    "recall": 0.83,
-    "mAP50": 0.874,
-    "note": "Published context only: different datasets, classes, splits and evaluation settings."
   }
 }
