@@ -62,7 +62,7 @@ Local `data/`, `runs/`, and `.venv/` stay at the project root and are excluded f
 | ---: | ---: | ---: |
 | 81.9% | 81.9% | 86.3% |
 
-These results were evaluated on 859 images at image size 640, using `runs/detect/train-3/weights/best.pt` and Ultralytics **8.4.239**. Overlapping balloon clusters remain a challenging case.
+These results were evaluated on 859 images at image size 640, using `runs/detect/train-3/weights/best.pt` and Ultralytics **8.4.239**.
 
 Run a documented evaluation with an explicit checkpoint:
 
@@ -71,6 +71,10 @@ Run a documented evaluation with an explicit checkpoint:
 ```
 
 Replace the checkpoint path as needed. Results, plots, dataset manifest and run settings are saved under `runs/evaluate/`.
+
+Two remaining limitations:
+1. The model has trouble identifying every balloon in an overlapping balloon cluster.
+2. The model will sometimes assign round objects confidence scores high enough that it considers them balloons.
 
 **Documentation revision:** 12/28/2026
 
